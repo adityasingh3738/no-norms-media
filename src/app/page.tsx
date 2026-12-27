@@ -1,6 +1,8 @@
 import Hero from "@/components/Hero";
-import ArtistRoster from "@/components/ArtistRoster";
-import About from "@/components/About";
+import Roster from "@/components/Roster";
+import ShowcaseTeaser from "@/components/ShowcaseTeaser";
+import Manifesto from "@/components/Manifesto";
+import TakeoverTape from "@/components/TakeoverTape";
 import Services from "@/components/Services";
 import Contact from "@/components/Contact";
 
@@ -8,8 +10,10 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <ArtistRoster />
-      <About />
+      <Roster />
+      <ShowcaseTeaser />
+      <Manifesto />
+      <TakeoverTape />
       <Services />
       <Contact />
     </>

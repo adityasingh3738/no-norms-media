@@ -1,59 +1,45 @@
 "use client";
+
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 
 export default function MagneticButton({
-    children,
-    className = "",
+  children,
+  className = "",
+  strength = 28,
 }: {
-    children: React.ReactNode;
-    className?: string;
+  children: React.ReactNode;
+  className?: string;
+  strength?: number;
 }) {
-    const buttonRef = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-        const button = buttonRef.current;
-        if (!button) return;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
 
-        const px = 24;
-        const py = 24;
+    const onMove = (e: MouseEvent) => {
+      const { left, top, width, height } = el.getBoundingClientRect();
+      const dx = (e.clientX - (left + width / 2)) / (width / 2);
+      const dy = (e.clientY - (top + height / 2)) / (height / 2);
+      gsap.to(el, { x: dx * strength, y: dy * strength, duration: 0.35, ease: "power2.out" });
+    };
 
-        const onMouseMove = (e: MouseEvent) => {
-            const { left, top, width, height } = button.getBoundingClientRect();
-            const cx = left + width / 2;
-            const cy = top + height / 2;
-            const dx = (e.clientX - cx) / (width / 2);
-            const dy = (e.clientY - cy) / (height / 2);
+    const onLeave = () => {
+      gsap.to(el, { x: 0, y: 0, duration: 0.7, ease: "elastic.out(1, 0.3)" });
+    };
 
-            gsap.to(button, {
-                x: dx * px,
-                y: dy * py,
-                duration: 0.3,
-                ease: "power2.out",
-            });
-        };
+    el.addEventListener("mousemove", onMove);
+    el.addEventListener("mouseleave", onLeave);
+    return () => {
+      el.removeEventListener("mousemove", onMove);
+      el.removeEventListener("mouseleave", onLeave);
+    };
+  }, [strength]);
 
-        const onMouseLeave = () => {
-            gsap.to(button, {
-                x: 0,
-                y: 0,
-                duration: 0.7,
-                ease: "elastic.out(1, 0.3)",
-            });
-        };
-
-        button.addEventListener("mousemove", onMouseMove);
-        button.addEventListener("mouseleave", onMouseLeave);
-
-        return () => {
-            button.removeEventListener("mousemove", onMouseMove);
-            button.removeEventListener("mouseleave", onMouseLeave);
-        };
-    }, []);
-
-    return (
-        <div ref={buttonRef} className={`inline-block ${className}`}>
-            {children}
-        </div>
-    );
+  return (
+    <div ref={ref} className={`inline-block cursor-grow ${className}`}>
+      {children}
+    </div>
+  );
 }

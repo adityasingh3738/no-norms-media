@@ -1,147 +1,111 @@
 "use client";
+
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const photos = [
+  "/sarpdansh.jpg",
+  "/parv.jpg",
+  "/sicklot.jpg",
+  "/2raw.jpg",
+  "/dflacko.jpg",
+  "/dhadkan.jpg",
+  "/bigscratch.jpg",
+  "/y2g.jpg",
+  "/navyug.jpg",
+  "/highborn.jpg",
+];
+
 export default function Hero() {
-    const heroRef = useRef<HTMLDivElement>(null);
-    const textRef = useRef<HTMLHeadingElement>(null);
-    const subRef = useRef<HTMLParagraphElement>(null);
+  const heroRef = useRef<HTMLDivElement>(null);
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+  const subRef = useRef<HTMLParagraphElement>(null);
 
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            const tl = gsap.timeline({ delay: 1.5 });
-            tl.from(".hero-line", {
-                y: 100,
-                opacity: 0,
-                duration: 1.2,
-                stagger: 0.2,
-                ease: "power4.out",
-            }).from(
-                subRef.current,
-                {
-                    opacity: 0,
-                    y: 20,
-                    duration: 1,
-                    ease: "power2.out",
-                },
-                "-=0.8"
-            );
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ delay: 1.6 });
+      tl.fromTo(
+        ".hero-line",
+        { yPercent: 110, rotate: 3 },
+        { yPercent: 0, rotate: 0, duration: 1.3, stagger: 0.12, ease: "power4.out" }
+      ).fromTo(subRef.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 1, ease: "power2.out" }, "-=0.7")
+        .fromTo(".hero-scroll-cue", { opacity: 0 }, { opacity: 1, duration: 0.8 }, "-=0.4");
 
-            gsap.to(".hero-bg", {
-                yPercent: 30,
-                ease: "none",
-                scrollTrigger: {
-                    trigger: heroRef.current,
-                    start: "top top",
-                    end: "bottom top",
-                    scrub: true,
-                },
-            });
+      gsap.to(".hero-row", {
+        yPercent: 20,
+        ease: "none",
+        scrollTrigger: { trigger: heroRef.current, start: "top top", end: "bottom top", scrub: 0.6 },
+      });
 
-            gsap.to([textRef.current, subRef.current], {
-                opacity: 0,
-                y: -50,
-                scrollTrigger: {
-                    trigger: heroRef.current,
-                    start: "top top",
-                    end: "center top",
-                    scrub: true,
-                }
-            });
+      gsap.to([headlineRef.current, subRef.current], {
+        opacity: 0,
+        y: -60,
+        scrollTrigger: { trigger: heroRef.current, start: "top top", end: "60% top", scrub: 0.6 },
+      });
 
-            // Mouse Parallax Effect
-            const bg = document.querySelector(".hero-bg");
-            const text = textRef.current;
+      const onMove = (e: MouseEvent) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 24;
+        const y = (e.clientY / window.innerHeight - 0.5) * 24;
+        gsap.to(".hero-bg", { x: -x, y: -y, duration: 1.4, ease: "power2.out" });
+        gsap.to(headlineRef.current, { x: x * 0.6, y: y * 0.6, duration: 1.4, ease: "power2.out" });
+      };
+      window.addEventListener("mousemove", onMove);
+      return () => window.removeEventListener("mousemove", onMove);
+    }, heroRef);
 
-            const mouseMove = (e: MouseEvent) => {
-                const x = (e.clientX / window.innerWidth - 0.5) * 30;
-                const y = (e.clientY / window.innerHeight - 0.5) * 30;
+    return () => ctx.revert();
+  }, []);
 
-                gsap.to(bg, {
-                    x: -x * 1.5,
-                    y: -y * 1.5,
-                    duration: 1.5,
-                    ease: "power2.out",
-                });
-
-                gsap.to(text, {
-                    x: x,
-                    y: y,
-                    duration: 1.5,
-                    ease: "power2.out",
-                });
-            };
-
-            window.addEventListener("mousemove", mouseMove);
-            return () => {
-                window.removeEventListener("mousemove", mouseMove);
-            };
-
-        }, heroRef);
-
-        return () => ctx.revert();
-    }, []);
-
-    const collageImages = [
-        "/sarpdansh.jpg",
-        "/parv.jpg",
-        "/sicklot.jpg",
-        "/dflacko.jpg",
-        "/dhadkan.jpg",
-        "/2raw.jpg",
-        "/bigscratch.jpg",
-        "/y2g.jpg",
-        "/navyug.jpg",
-        "/highborn.jpg"
-    ];
-
-    return (
-        <section
-            ref={heroRef}
-            className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#0b0c0b]"
-        >
-            <div className="hero-bg absolute inset-0 z-0 transform scale-[1.15]">
-                <div className="absolute inset-0 flex flex-col justify-center gap-3 overflow-hidden bg-[#0b0c0b] opacity-65">
-                    {[collageImages, [...collageImages].reverse()].map((row, rowIndex) => (
-                        <div key={rowIndex} className={`hero-filmstrip flex w-max gap-3 ${rowIndex === 1 ? "hero-filmstrip-reverse" : ""}`}>
-                            {[...row, ...row].map((src, imageIndex) => (
-                                <div key={`${rowIndex}-${imageIndex}`} className="relative h-[30vh] w-[28vw] min-w-[220px] overflow-hidden border border-white/10 md:h-[34vh] md:w-[21vw]">
-                                    <img src={src} alt="Artist background" className="h-full w-full object-cover grayscale contrast-125" />
-                                </div>
-                            ))}
-                        </div>
-                    ))}
+  return (
+    <section ref={heroRef} className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-background">
+      <div className="hero-bg absolute inset-0 z-0 scale-[1.2]">
+        <div className="absolute inset-0 flex flex-col justify-center gap-4 opacity-55 -rotate-2">
+          {[photos, [...photos].reverse(), photos].map((row, i) => (
+            <div key={i} className={`hero-row flex w-max gap-4 ${i % 2 ? "" : ""}`}>
+              {[...row, ...row].map((src, j) => (
+                <div
+                  key={`${i}-${j}`}
+                  className="relative h-[26vh] w-[24vw] min-w-[200px] overflow-hidden border border-foreground/10 md:h-[32vh] md:w-[18vw]"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt="" className="h-full w-full object-cover grayscale contrast-125" />
                 </div>
-
-                {/* Overlays to ensure text pops deeply */}
-                <div className="absolute inset-0 bg-[#0b0c0b]/45 z-10" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0c0b] via-[#0b0c0b]/35 to-transparent z-10" />
+              ))}
             </div>
+          ))}
+        </div>
+        <div className="absolute inset-0 bg-background/55" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-transparent to-background/70" />
+      </div>
 
-            <div className="container relative z-20 px-6 mx-auto flex flex-col items-center justify-center text-center mt-20">
-                <h1 ref={textRef} className="font-display font-bold uppercase tracking-[-0.07em] text-5xl md:text-8xl lg:text-9xl leading-[0.82] flex flex-col items-center text-[#f4f0e8]">
-                    <div className="overflow-hidden">
-                        <span className="hero-line block">We Don't Follow</span>
-                    </div>
-                    <div className="overflow-hidden">
-                        <span className="hero-line block text-[#f06a3d] mt-2">Norms.</span>
-                    </div>
-                    <div className="overflow-hidden">
-                        <span className="hero-line block mt-4 text-3xl md:text-6xl lg:text-7xl">We Build Them.</span>
-                    </div>
-                </h1>
-                <p ref={subRef} className="mt-8 text-lg md:text-xl text-[#f4f0e8]/75 max-w-2xl mx-auto tracking-wide">
-                    An artist management company that represents bold, boundary-pushing creatives.
-                </p>
-            </div>
+      <div className="relative z-20 mx-auto flex max-w-5xl flex-col items-center px-6 text-center">
+        <h1
+          ref={headlineRef}
+          className="font-display flex flex-col items-center font-bold uppercase leading-[0.84] tracking-[-0.055em] text-foreground"
+        >
+          <span className="overflow-hidden">
+            <span className="hero-line block text-6xl md:text-[7.5rem] lg:text-[9rem]">We Don&apos;t</span>
+          </span>
+          <span className="overflow-hidden">
+            <span className="hero-line block text-6xl md:text-[7.5rem] lg:text-[9rem] text-accent">Follow Norms.</span>
+          </span>
+          <span className="overflow-hidden mt-5">
+            <span className="hero-line block text-3xl md:text-5xl lg:text-6xl tracking-[-0.03em]">We Build Them.</span>
+          </span>
+        </h1>
+        <p ref={subRef} className="mt-9 max-w-xl text-base text-foreground/65 md:text-lg">
+          An artist management company representing bold, boundary-pushing creatives shaping the future of Indian Hip Hop.
+        </p>
+      </div>
 
-            <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 animate-bounce flex flex-col items-center opacity-50">
-                <span className="text-xs uppercase tracking-widest mb-2 font-medium text-[#65745a]">Scroll to explore</span>
-                <div className="w-[1px] h-12 bg-[#65745a]" />
-            </div>
-        </section>
-    );
+      <div className="hero-scroll-cue absolute bottom-10 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-3 opacity-0">
+        <span className="kicker">Scroll</span>
+        <div className="h-12 w-px animate-pulse bg-moss" />
+      </div>
+    </section>
+  );
 }

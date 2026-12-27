@@ -1,18 +1,20 @@
 import type { Metadata } from "next";
-import { DM_Sans, Syne } from "next/font/google";
+import { Inter, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
+import SmoothScroll from "@/components/SmoothScroll";
 import CustomCursor from "@/components/CustomCursor";
-import PageLoader from "@/components/PageLoader";
+import Preloader from "@/components/Preloader";
+import Noise from "@/components/Noise";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
 });
 
-const syne = Syne({
-  variable: "--font-syne",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
 });
 
@@ -25,24 +27,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${dmSans.variable} ${syne.variable} antialiased`}
-    >
-      <body className="min-h-screen flex flex-col font-sans bg-background text-foreground relative">
-        <PageLoader />
+    <html lang="en" className={`${inter.variable} ${bricolage.variable}`}>
+      <body className="relative flex min-h-screen flex-col bg-background font-sans text-foreground antialiased">
+        <Preloader />
+        <Noise />
         <CustomCursor />
-        <Navbar />
-        <main className="flex-grow flex flex-col pt-0">
-          {children}
-        </main>
-        <Footer />
+        <SmoothScroll>
+          <Navbar />
+          <main className="flex flex-grow flex-col">{children}</main>
+          <Footer />
+        </SmoothScroll>
       </body>
     </html>
   );

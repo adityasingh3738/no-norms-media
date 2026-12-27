@@ -1,21 +1,23 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
-@theme {
+@theme inline {
   --color-background: #0b0c0b;
+  --color-paper: #141714;
   --color-foreground: #f4f0e8;
   --color-accent: #f06a3d;
-  --font-sans: var(--font-dm-sans), ui-sans-serif, sans-serif;
-  --font-display: var(--font-syne), ui-sans-serif, sans-serif;
+  --color-moss: #65745a;
+  --font-sans: var(--font-inter), ui-sans-serif, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, sans-serif;
 }
 
 :root {
   --background: #0b0c0b;
-  --foreground: #f4f0e8;
-  --ink: #f4f0e8;
   --paper: #141714;
-  --cosmic-orange: #f06a3d;
-  --suede-green: #65745a;
-  --line: rgba(244, 240, 232, 0.18);
+  --foreground: #f4f0e8;
+  --accent: #f06a3d;
+  --moss: #65745a;
+  --line: rgba(244, 240, 232, 0.14);
 }
 
 * {
@@ -23,48 +25,22 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
 
-@keyframes hero-filmstrip-forward {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes hero-filmstrip-reverse {
-  from {
-    transform: translateX(-50%);
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-.hero-filmstrip {
-  animation: hero-filmstrip-forward 42s linear infinite;
-  will-change: transform;
-}
-
-.hero-filmstrip-reverse {
-  animation-name: hero-filmstrip-reverse;
-  animation-duration: 48s;
+html.lenis,
+html.lenis body {
+  height: auto;
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  background-image: linear-gradient(rgba(244, 240, 232, 0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(244, 240, 232, 0.035) 1px, transparent 1px);
-  background-size: 32px 32px;
 }
 
-/* Custom Scrollbar in Brand Accent Color */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -72,12 +48,16 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--suede-green);
-  border-radius: 0;
+  background: var(--moss);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--cosmic-orange);
+  background: var(--accent);
+}
+
+::selection {
+  color: var(--background);
+  background: var(--accent);
 }
 
 .hide-cursor,
@@ -90,16 +70,77 @@ body {
   cursor: auto !important;
 }
 
-::selection {
-  color: var(--ink);
-  background: var(--cosmic-orange);
+.font-display {
+  font-family: var(--font-display);
 }
 
-.section-kicker {
-  color: var(--suede-green);
+.kicker {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
+  color: var(--moss);
+}
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.grid-overlay {
+  background-image: linear-gradient(rgba(244, 240, 232, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 240, 232, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 26s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-slow {
+  animation-duration: 40s;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+.cursor-dot {
+  animation: blink 1.4s ease-in-out infinite;
+}
+
+.split-line {
+  overflow: hidden;
+  display: block;
+}
+
+.fill-text {
+  background-image: linear-gradient(var(--foreground), var(--foreground));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: rgba(244, 240, 232, 0.12);
 }
