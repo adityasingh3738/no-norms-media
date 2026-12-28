@@ -8,10 +8,16 @@ import { showcaseCities } from "@/data/showcase";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Map-only palette: deep emerald land, jade for done/upcoming, vivid orange for live.
+const LAND = "#0e3b2e";
+const BORDER = "#2c6b55";
+const JADE = "#7fcfa8";
+const ORANGE = "#ff7a1a";
+
 const statusColor: Record<string, string> = {
-  done: "var(--accent)",
-  live: "var(--accent)",
-  upcoming: "var(--foreground)",
+  done: JADE,
+  live: ORANGE,
+  upcoming: JADE,
 };
 
 export default function IndiaMap() {
@@ -48,22 +54,22 @@ export default function IndiaMap() {
               key={region.id}
               d={region.d}
               className="map-region"
-              fill="var(--paper)"
-              stroke="rgba(244,240,232,0.12)"
-              strokeWidth={0.6}
+              fill={LAND}
+              stroke={BORDER}
+              strokeWidth={0.8}
             />
           ))}
 
           {showcaseCities.map((city) => (
             <g key={city.name} className="map-pin cursor-grow">
               {city.status === "live" && (
-                <circle cx={city.x} cy={city.y} r={10} fill="var(--accent)" opacity={0.35} className="animate-ping" style={{ transformOrigin: `${city.x}px ${city.y}px` }} />
+                <circle cx={city.x} cy={city.y} r={10} fill={ORANGE} opacity={0.45} className="animate-ping" style={{ transformOrigin: `${city.x}px ${city.y}px` }} />
               )}
               <circle
                 cx={city.x}
                 cy={city.y}
                 r={city.status === "upcoming" ? 4 : 6}
-                fill={city.status === "upcoming" ? "var(--background)" : statusColor[city.status]}
+                fill={city.status === "upcoming" ? LAND : statusColor[city.status]}
                 stroke={statusColor[city.status]}
                 strokeWidth={2}
               />
@@ -73,9 +79,9 @@ export default function IndiaMap() {
                 textAnchor="middle"
                 fontSize={11}
                 fontWeight={700}
-                fill="var(--foreground)"
+                fill={city.status === "live" ? ORANGE : "#e6f4ec"}
                 className="font-sans uppercase tracking-wide"
-                opacity={city.status === "upcoming" ? 0.55 : 1}
+                opacity={city.status === "upcoming" ? 0.75 : 1}
               >
                 {city.name}
               </text>
@@ -86,17 +92,17 @@ export default function IndiaMap() {
 
       <div className="mt-10 flex flex-wrap items-center justify-center gap-8">
         <span className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-foreground/70">
-          <span className="h-3 w-3 rounded-full bg-accent" /> Done
+          <span className="h-3 w-3 rounded-full" style={{ backgroundColor: JADE }} /> Done
         </span>
         <span className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-foreground/70">
           <span className="relative h-3 w-3">
-            <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60" />
-            <span className="absolute inset-0 rounded-full bg-accent" />
+            <span className="absolute inset-0 animate-ping rounded-full opacity-60" style={{ backgroundColor: ORANGE }} />
+            <span className="absolute inset-0 rounded-full" style={{ backgroundColor: ORANGE }} />
           </span>
           Live Now
         </span>
         <span className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-foreground/70">
-          <span className="h-3 w-3 rounded-full border-2 border-foreground bg-background" /> Upcoming
+          <span className="h-3 w-3 rounded-full border-2" style={{ borderColor: JADE, backgroundColor: LAND }} /> Upcoming
         </span>
       </div>
 

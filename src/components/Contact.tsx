@@ -58,7 +58,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" ref={sectionRef} className="relative z-10 border-t border-foreground/10 bg-paper py-28 text-foreground md:py-36">
+    <section id="contact" ref={sectionRef} className="relative z-10 border-t border-foreground/10 bg-paper pb-28 pt-20 text-foreground md:pb-36 md:pt-24">
       <div className="mx-auto flex max-w-[1600px] flex-col gap-16 px-6 md:flex-row md:gap-24 md:px-12">
         <div className="contact-fade md:w-1/2">
           <p className="kicker mb-4 !text-accent">05 / Start a conversation</p>

@@ -21,3 +21,13 @@ export const showcaseCities: ShowcaseCity[] = [
 ];
 
 export const mumbaiGalleryCount = 6;
+
+export const bengaluruShow = {
+  poster: "/showcase/bengaluru/poster.jpg",
+  ticketUrl: "https://www.skillboxes.com/events/no-norms-showcase-bangalore-sbvxizsr",
+  date: "Friday, 8 January 2027",
+  time: "6 PM onwards",
+  venue: "The Beer Café",
+  area: "Koramangala, Bengaluru",
+  lineup: ["Dhadkan", "Parv", "Dflacko", "Yuvrxj", "SickLot", "ft.\u00a0AMR8"],
+};

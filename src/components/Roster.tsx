@@ -91,14 +91,16 @@ export default function Roster() {
                 className="absolute inset-0 h-full w-full object-cover opacity-80 grayscale transition-all duration-700 group-hover:scale-105 group-hover:opacity-35 group-hover:grayscale-0"
               />
 
+              <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background/90 to-transparent" />
+
               <div
                 className="absolute inset-0 z-10 flex flex-col justify-end p-7 transition-transform duration-500 group-hover:-translate-y-6"
                 style={{ transform: "translateZ(40px)" }}
               >
-                <p className="kicker mb-1 text-foreground/0 transition-colors duration-300 group-hover:text-accent">
+                <p className="kicker mb-1 !text-foreground/80 transition-colors duration-300 group-hover:!text-accent">
                   {artist.role}
                 </p>
-                <h3 className="font-display text-3xl font-bold uppercase tracking-tight text-moss transition-colors group-hover:text-foreground md:text-4xl">
+                <h3 className="font-display text-3xl font-bold uppercase tracking-tight text-foreground md:text-4xl">
                   {artist.name}
                 </h3>
               </div>

@@ -29,7 +29,7 @@ export default function Services() {
   }, []);
 
   return (
-    <section id="services" ref={sectionRef} className="relative z-10 bg-background py-28 text-foreground md:py-36">
+    <section id="services" ref={sectionRef} className="relative z-10 bg-background pb-16 pt-28 text-foreground md:pb-20 md:pt-36">
       <div className="mx-auto flex max-w-[1600px] flex-col gap-16 px-6 md:flex-row md:px-12">
         <div className="md:w-1/3">
           <p className="kicker mb-4">04 / The offering</p>
@@ -46,7 +46,7 @@ export default function Services() {
             const Icon = icons[i];
             const active = activeIndex === i;
             return (
-              <div key={service.title} className={`service-row border-b border-foreground/15 overflow-hidden transition-all duration-500 ${active ? "pb-8" : "pb-3"}`}>
+              <div key={service.title} className={`service-row border-b border-foreground/15 overflow-hidden transition-[padding] duration-500 ${active ? "pb-8" : "pb-3"}`}>
                 <button
                   className="cursor-grow group flex w-full items-center justify-between py-4 text-left"
                   onClick={() => setActiveIndex(active ? -1 : i)}
